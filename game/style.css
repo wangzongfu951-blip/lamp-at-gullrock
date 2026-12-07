@@ -1,0 +1,231 @@
+/* The Lamp at Gullrock — page chrome around the painted scene.
+   Palette tokens (dusk lighthouse): ink navy, teal sea, amber lamp light,
+   slate rock, raincoat yellow. UI panels are deep slate with warm paper text. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1a26;
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(120% 90% at 50% 30%, #1b2f47 0%, #0d1a26 70%);
+}
+
+#scene {
+  width: min(100vw, calc(100vh * 1280 / 720));
+  height: min(100vh, calc(100vw * 720 / 1280));
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+#verb-label {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(20, 35, 47, 0.92);
+  border: 1px solid #f4b84f;
+  color: #f3e9d2;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+#hud {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(100vw, calc(100vh * 1280 / 720));
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#inventory-wrap, #goal-wrap, #dialogue-wrap {
+  background: rgba(16, 29, 41, 0.94);
+  border-top: 2px solid #f4b84f;
+  color: #f3e9d2;
+  padding: 8px 14px 10px;
+  min-height: 96px;
+  box-sizing: border-box;
+}
+
+#inventory-wrap { border-right: 1px solid #33506b; pointer-events: auto; }
+#goal-wrap { border-left: 1px solid #33506b; }
+#dialogue-wrap { pointer-events: auto; cursor: pointer; }
+
+.hud-title {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4b84f;
+  margin-bottom: 6px;
+}
+
+#inventory {
+  display: flex;
+  gap: 8px;
+  min-height: 52px;
+  align-items: flex-start;
+}
+
+.inv-item {
+  width: 52px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.inv-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border: 2px solid #5b7d99;
+  border-radius: 6px;
+  background: #22384d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.inv-item.selected .inv-icon {
+  border-color: #f4b84f;
+  background: #3a2f16;
+  box-shadow: 0 0 0 2px rgba(244, 184, 79, 0.35);
+}
+
+.inv-name {
+  font-size: 10px;
+  margin-top: 3px;
+  color: #d9cdb2;
+  line-height: 1.15;
+}
+
+.inv-empty {
+  font-size: 12px;
+  color: #8fa6ba;
+  padding-top: 8px;
+}
+
+#speaker {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #f4b84f;
+  min-height: 18px;
+}
+
+#dialogue-line {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.35;
+  min-height: 52px;
+}
+
+#dialogue-hint {
+  font-size: 11px;
+  color: #8fa6ba;
+  text-align: right;
+  visibility: hidden;
+}
+
+#goal {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+#controls {
+  font-size: 11px;
+  color: #8fa6ba;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+#title-card {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+#game-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: #f3e9d2;
+}
+
+#game-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #f4b84f;
+  margin-top: 2px;
+}
+
+#ending-card {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  width: min(560px, 86vw);
+  background: rgba(16, 29, 41, 0.96);
+  border: 2px solid #f4b84f;
+  border-radius: 10px;
+  color: #f3e9d2;
+  padding: 26px 30px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+#ending-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: #f4b84f;
+}
+
+#ending-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+#ending-hint {
+  font-size: 12px;
+  color: #8fa6ba;
+  margin-top: 16px;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
